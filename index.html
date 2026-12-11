@@ -175,6 +175,10 @@ header span { grid-column: 1; align-self: start; }
 .road-subheading { margin-top: 20px; }
 #estrada input { width: 100%; }
 #estrada { margin-block: 18px; }
+.prep-list { margin: 10px 0; padding-left: 20px; }
+.prep-list li + li { margin-top: 8px; }
+#checklist .row { align-items: flex-start; }
+#checklist input { flex: 0 0 20px; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -186,6 +190,7 @@ header span { grid-column: 1; align-self: start; }
   <button type="button" data-tab="roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h13M4 18h8"/></svg><span>Roteiro</span></button>
   <button type="button" data-tab="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg><span>Guia</span></button>
   <button type="button" data-tab="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mapa</span></button>
+  <button type="button" data-tab="preparativos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span>Checklist</span></button>
   <button type="button" data-tab="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></svg><span>Orçamento</span></button>
 </nav>
 </header>
@@ -207,7 +212,7 @@ header span { grid-column: 1; align-self: start; }
   </div>
   <div class="grid">
     <article class="card"><p class="kicker">31 de dezembro</p><h3>Virada em Pula</h3><p id="home-choice"></p><button data-open="votar">Ver opções →</button></article>
-    <article class="card"><p class="kicker">Planejamento</p><h3>Antes de sair</h3><div id="checklist" class="stack"></div></article>
+    <article class="card"><p class="kicker">Planejamento</p><h3>Antes de sair</h3><p>Documentos, carro, pedágios, ingressos e reservas.</p><div class="guide-links"><a href="#preparativos">Abrir checklist da viagem</a></div></article>
   </div>
   <footer><details><summary>Crédito da foto</summary><a href="https://commons.wikimedia.org/wiki/File:Pula_Arena_exterior.jpg">Pula Arena exterior · WorldTravleerAndPhotoTaker</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto recortada na capa.</details></footer>
 </section>
@@ -366,6 +371,37 @@ header span { grid-column: 1; align-self: start; }
   </div>
   <div class="card"><h3>Localizar no mapa</h3><ul class="map-places"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20Arena">Arena de Pula</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Forum%20Pula%20Croatia">Fórum e Templo de Augusto</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Arch%20of%20the%20Sergii%20Pula">Arco dos Sérgios</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Zerostrasse%20Pula">Kaštel e Zerostrasse</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20City%20Market">Mercado municipal</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Valkane%20Beach%20Pula">Lungomare</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20Castle%20Croatia">Kaštel</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo%20Istrian%20Bistro%20Kandlerova%2050%20Pula">Borgo Istrian Bistro &amp; Wine</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Konoba%20Boccaporta%20Dolinka%2018%20Pula">Konoba Boccaporta</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Farabuto%20Sisplac%2015%20Pula">Farabuto</a></li></ul></div>
 </section>
+<section id="preparativos" hidden>
+  <h2 tabindex="-1">Antes de viajar</h2>
+  <p class="muted">Treviso ⇄ Pula · 30/12/2026 a 02/01/2027</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Estrada e pedágios</h3>
+      <ul class="prep-list">
+        <li><strong>Itália:</strong> paguem o pedágio da autoestrada no trajeto. Se entrarem por uma cabine que emite bilhete, guardem o bilhete para a saída.</li>
+        <li><strong>Eslovênia:</strong> veículos leves até 3,5 t estão dispensados de vinheta na H5/H6. Se a rota usar outra autoestrada ou via expressa sujeita a cobrança, comprem a e-vinheta DARS antes de entrar. Uma semanal com início em 30/12 cobre a volta em 02/01.</li>
+        <li><strong>Croácia:</strong> na opção pela A9, paguem o pedágio da Bina-Istra no trajeto. Na alternativa pela D75, verifiquem se a navegação mantém vocês fora da A9.</li>
+      </ul>
+      <div class="guide-links"><a href="#estrada">Ver rotas e custos</a><a href="https://evinjeta.dars.si/en">Vinheta oficial DARS</a><a href="https://bina-istra.com/en/cestarina/cjenik-dionica-na-karti">Pedágio Bina-Istra</a></div>
+    </article>
+    <article class="card">
+      <h3>Ingressos e reservas</h3>
+      <ul class="prep-list">
+        <li><strong>Réveillon público:</strong> Fórum, Kaštel e a festa de dia em frente à Arena têm entrada gratuita. Não precisam comprar ingresso para esses eventos.</li>
+        <li><strong>Visita à Arena:</strong> se quiserem entrar no anfiteatro fora da programação da festa, há ingresso na bilheteria e on-line. Confiram o horário especial das datas festivas.</li>
+        <li><strong>Patinação e roda-gigante:</strong> são atrações pagas. Consultem o horário e a tarifa do dia se quiserem incluir.</li>
+        <li><strong>Hospedagem e jantar:</strong> confirmem check-in, estacionamento e reserva para 31/12. Perguntem se o restaurante trabalha com menu fixo e qual é o preço por pessoa.</li>
+      </ul>
+      <div class="guide-links"><a href="https://www.arenapula.hr/en/visitor-info/">Ingressos da Arena</a><a href="#comer">Restaurantes</a><a href="https://adventupuli.hr/en/sva-dogadanja/">Agenda oficial</a></div>
+    </article>
+  </div>
+  <article class="card">
+    <h3>Checklist da Marilia e da Nathalia</h3>
+    <p class="muted">As marcações ficam salvas neste navegador.</p>
+    <div id="checklist" class="stack"></div>
+    <div class="guide-links"><a href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm">Documentos de viagem</a><a href="https://europa.eu/youreurope/citizens/travel/driving-abroad/driving-licence-and-insurance/index_en.htm">Habilitação e seguro</a><a href="https://www.hak.hr/info/korisne-informacije/zimska-oprema">Equipamento de inverno</a></div>
+  </article>
+</section>
 <section id="orcamento" hidden>
   <h2 tabindex="-1">Orçamento</h2>
   <p class="muted">Preencham o valor total de cada despesa para as duas, em euros.</p>
@@ -383,7 +419,20 @@ const options = [
   { id: 'jantar', name: 'Virada a duas', description: 'Passar a meia-noite juntas, com jantar ou brinde. Local, preço e reserva a definir.' },
 ];
 const categories = ['Hospedagem', 'Transporte', 'Alimentação', 'Passeios', 'Extras'];
-const tasks = ['Confirmar hospedagem', 'Definir transporte', 'Escolher a virada'];
+const tasks = [
+  'Confirmar hospedagem, horário de check-in e estacionamento',
+  'Definir transporte e conferir a rota de ida e volta',
+  'Escolher onde passar a virada',
+  'Separar passaporte brasileiro e permesso de soggiorno válido da Marilia, e documento de viagem válido da Nathalia',
+  'Conferir se a habilitação da condutora vale na Itália, Eslovênia e Croácia. Se for CNH brasileira, verificar tradução ou PID conforme o país',
+  'Levar documento do carro, comprovante do seguro e contato da assistência na estrada',
+  'Conferir pneus e equipamento de inverno exigido nas estradas do trajeto',
+  'Verificar se o trajeto esloveno usa só H5/H6 ou se precisa de e-vinheta',
+  'Reservar jantar de 31/12 e confirmar horário e preço do menu',
+  'Conferir horários e ingressos dos passeios escolhidos',
+  'Baixar os mapas e salvar as reservas para consulta sem internet',
+  'Conferir combustível, pressão dos pneus, limpadores e carregador de celular',
+];
 const people = ['Marilia', 'Nathalia'];
 const get = id => document.getElementById(id);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'EUR' });
