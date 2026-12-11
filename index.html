@@ -173,6 +173,9 @@ header span { grid-column: 1; align-self: start; }
 .dish-list dd { margin: 0; color: var(--muted); }
 .pula-map { width: 100%; height: clamp(280px, 52vw, 460px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .map-places { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 8px 20px; padding-left: 20px; margin-bottom: 0; }
+.road-subheading { margin-top: 20px; }
+#estrada input { width: 100%; }
+#estrada { margin-block: 18px; }
 </style>
 </head>
 <body>
@@ -215,7 +218,7 @@ header span { grid-column: 1; align-self: start; }
   <p class="muted">Horários locais de Pula. Cada evento tem um link para a programação oficial.</p>
   <div class="stack">
     <article class="card" id="dia-30" tabindex="-1">
-      <p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e passeio a pé pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p>
+      <p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><div class="guide-links"><a href="#estrada">Comparar rotas e custos da ida</a></div><p>Check-in e passeio a pé pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p>
       <ul class="event-list">
       <li><span class="event-time">17h–18h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/svilart-aerial-acrobatic-air-flame-aerial-silks-dance/">Air & Flame</a></h4><p>Acrobacia em tecido aéreo. Vale se vocês chegarem a tempo.</p></div></li>
       <li><span class="event-time">20h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/atomsko-skloniste/">Atomsko Sklonište</a></h4><p>Show de rock em frente à Arena.</p></div></li>
@@ -242,7 +245,7 @@ header span { grid-column: 1; align-self: start; }
       
     </article>
     <article class="card" id="dia-02" tabindex="-1">
-      <p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Façam o check-out e escolham um passeio conforme o horário da volta.</p>
+      <p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><div class="guide-links"><a href="#estrada">Comparar rotas e custos da volta</a></div><p>Façam o check-out e escolham um passeio conforme o horário da volta.</p>
       <ul class="event-list">
       <li><span class="event-time">10h–23h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/ferris-wheel/">Roda-gigante</a></h4><p>€8 por pessoa (€16 para as duas). O passeio dura cerca de 5 a 7 minutos.</p></div></li>
       <li><span class="event-time">20h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/griff-zucchero-celebration-band/">Griff &amp; Zucchero Celebration Band</a></h4><p>Tributo a Zucchero em frente à Arena, se vocês ainda estiverem em Pula.</p></div></li>
@@ -300,6 +303,54 @@ header span { grid-column: 1; align-self: start; }
 </section>
 <section id="mapa" hidden>
   <h2 tabindex="-1">Mapa de Pula</h2>
+  <div class="guide-links guide-jumps"><a href="#estrada">Ida e volta de carro</a></div>
+  <article class="card" id="estrada" tabindex="-1">
+    <h3>Treviso ⇄ Pula de carro</h3>
+    <p>Ida em 30/12/2026 e volta em 02/01/2027. As duas opções passam pela região de Trieste e pelo litoral esloveno, via Škofije e Koper.</p>
+    <p>Os horários abaixo são sugestões. O Google Maps recalcula o trajeto conforme o trânsito e pode alterar os trechos.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>A9 · mais direta</h3>
+        <p>Treviso → região de Trieste → Škofije → Koper → A9 → Pula. Boa para chegar cedo ou voltar sem fazer turismo no caminho. Treviso–Pula tem cerca de 262 km e 3h05 de condução como referência, antes das paradas.</p>
+        <p>Ida sugerida às <strong>9h</strong>, com chegada por volta de <strong>12h30–13h</strong> se o tráfego estiver normal.</p>
+        <div class="guide-links"><a data-drive="a9-go">Abrir ida pela A9</a><a data-drive="a9-back">Abrir volta pela A9</a></div>
+      </article>
+      <article class="card">
+        <h3>D75 · pela costa da Ístria</h3>
+        <p>Mesmo corredor até a Croácia. Depois, sigam por Novigrad, Poreč e Bale pela D75 para evitar a A9. Faz sentido na volta se quiserem almoçar ou passear em Poreč. Há mais estradas locais e o trajeto tende a ser mais demorado.</p>
+        <p>Volta sugerida às <strong>10h</strong> se quiserem encaixar Poreč. Confiram no mapa se o trajeto escolhido fica fora da A9, pois os pontos intermediários não impedem o recálculo pela autoestrada.</p>
+        <div class="guide-links"><a data-drive="d75-go">Abrir ida via Poreč</a><a data-drive="d75-back">Abrir volta via Poreč</a></div>
+      </article>
+    </div>
+    <h3>Endereços da viagem</h3>
+    <div class="grid">
+      <label>Saída em Treviso <input id="road-origin" autocomplete="off" placeholder="Treviso, Itália"></label>
+      <label>Destino em Pula <input id="road-destination" autocomplete="off" placeholder="Pula, Croácia"></label>
+    </div>
+    <p class="muted">Os endereços ficam salvos neste navegador e são enviados ao Google Maps quando vocês abrem uma rota.</p>
+    <h3 class="road-subheading">Quanto custa para as duas?</h3>
+    <p>Simulação em euros para o carro inteiro. Os valores iniciais de combustível e pedágio são hipóteses editáveis. Os 285 km da D75 são um cenário de planejamento, sem medição do itinerário. A estimativa exclui estacionamento e alimentação.</p>
+    <div class="grid">
+      <label>Consumo (L/100 km) <input data-road-cost="consumption" type="number" min="0" step="0.1" value="7"></label>
+      <label>Combustível (€/L) <input data-road-cost="fuel" type="number" min="0" step="0.01" value="1.75"></label>
+      <label>Pedágio na Itália por trecho (€) <input data-road-cost="italy" type="number" min="0" step="0.01" value="10"></label>
+      <label>Pedágio na A9 por trecho (€) <input data-road-cost="croatia" type="number" min="0" step="0.01" value="6"></label>
+      <label>Distância pela A9 por trecho (km) <input data-road-cost="fastKm" type="number" min="0" step="1" value="262"></label>
+      <label>Distância pela D75 por trecho (km) <input data-road-cost="coastKm" type="number" min="0" step="1" value="285"></label>
+    </div>
+    <dl id="road-results" class="dish-list" aria-live="polite">
+      <div><dt>A9 · combustível por trecho</dt><dd id="road-fast-fuel"></dd></div>
+      <div><dt>D75 · combustível por trecho</dt><dd id="road-coast-fuel"></dd></div>
+      <div><dt>A9 · total por trecho</dt><dd id="road-fast-one"></dd></div>
+      <div><dt>D75 · total por trecho</dt><dd id="road-coast-one"></dd></div>
+      <div><dt>A9 na ida e na volta</dt><dd id="road-fast-total"></dd></div>
+      <div><dt>D75 na ida e na volta</dt><dd id="road-coast-total"></dd></div>
+      <div><dt>A9 na ida + D75 na volta</dt><dd id="road-mixed-total"></dd></div>
+    </dl>
+    <p>O cálculo considera €0 de vinheta na Eslovênia pelo corredor costeiro H5/H6, para veículos leves até 3,5 t. Se a navegação indicar outra autoestrada eslovena, revisem a necessidade de vinheta.</p>
+    <div class="guide-links"><a href="https://www.rome2rio.com/s/Treviso/Pula">Referência de distância</a><a href="https://www.autostradealtoadriatico.it/servizio-clienti/calcolo-pedaggio/">Calcular pedágio na Itália</a><a href="https://bina-istra.com/en/cestarina/cjenik-dionica-na-karti">Calcular pedágio na Croácia</a><a href="https://www.gov.si/dogodki/2026-01-15-vlada-na-obisku-v-obalno-kraski-regiji/">Regra da H5/H6</a></div>
+  </article>
+
   <iframe class="pula-map" title="Mapa interativo de Pula no OpenStreetMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=13.814%2C44.845%2C13.865%2C44.880&amp;layer=mapnik"></iframe>
   <p><a href="https://www.openstreetmap.org/#map=14/44.863/13.839">Abrir OpenStreetMap</a></p>
   <div class="grid">
@@ -380,7 +431,7 @@ function openFromHash(focus = false) {
   setMenuOpen(false);
   const target = location.hash.slice(1);
   const detailSection = ['comer', 'visitar'].includes(target) ? 'guia'
-    : /^dia-(30|31|01|02)$/.test(target) ? 'roteiro' : null;
+    : /^dia-(30|31|01|02)$/.test(target) ? 'roteiro' : target === 'estrada' ? 'mapa' : null;
   openSection(detailSection || target, focus && !detailSection);
   if (detailSection) {
     const detail = get(target);
@@ -474,6 +525,54 @@ for (const category of categories) {
   get('costs').append(label);
 }
 updateBudget();
+
+const driveLinks = [...document.querySelectorAll('[data-drive]')];
+const roadInputs = [...document.querySelectorAll('[data-road-cost]')];
+const roadStart = get('road-origin');
+const roadEnd = get('road-destination');
+let roadPrefs = {};
+try { roadPrefs = JSON.parse(localStorage.getItem('pula-road-options')) || {}; } catch {}
+roadStart.value = roadPrefs.start || '';
+roadEnd.value = roadPrefs.end || '';
+for (const input of roadInputs) {
+  input.value = roadPrefs.costs?.[input.dataset.roadCost] ?? input.value;
+}
+function updateRoadOptions() {
+  const start = roadStart.value.trim();
+  const end = roadEnd.value.trim();
+  const from = start || 'Treviso, Italia';
+  const to = end || 'Pula, Croatia';
+  const coastal = ['Škofije, Slovenia', 'Koper, Slovenia'];
+  const local = [...coastal, 'Novigrad, Istria', 'Poreč, Croatia', 'Bale, Croatia'];
+  for (const link of driveLinks) {
+    const back = link.dataset.drive.endsWith('-back');
+    const stops = link.dataset.drive.startsWith('d75') ? local : [...coastal, 'Kanfanar interchange A9, Croatia'];
+    const params = new URLSearchParams({
+      api: '1', travelmode: 'driving',
+      origin: back ? to : from, destination: back ? from : to,
+      waypoints: (back ? [...stops].reverse() : stops).join('|'),
+    });
+    link.href = 'https://www.google.com/maps/dir/?' + params;
+  }
+  const costs = Object.fromEntries(roadInputs.map(input => [input.dataset.roadCost, input.value]));
+  try { localStorage.setItem('pula-road-options', JSON.stringify({ start, end, costs })); } catch {}
+  const results = [...get('road-results').querySelectorAll('dd')];
+  if (roadInputs.some(input => !input.validity.valid || input.value === '')) {
+    for (const result of results) result.textContent = 'Preencha os valores da simulação';
+    return;
+  }
+  const { consumption, fuel, italy, croatia, fastKm, coastKm } =
+    Object.fromEntries(Object.entries(costs).map(([key, value]) => [key, Number(value)]));
+  const fastFuel = fastKm * consumption / 100 * fuel;
+  const coastFuel = coastKm * consumption / 100 * fuel;
+  const fast = fastFuel + italy + croatia;
+  const coast = coastFuel + italy;
+  for (const [index, amount] of [fastFuel, coastFuel, fast, coast, fast * 2, coast * 2, fast + coast].entries()) {
+    results[index].textContent = money.format(amount);
+  }
+}
+for (const input of [roadStart, roadEnd, ...roadInputs]) input.addEventListener('input', updateRoadOptions);
+updateRoadOptions();
 </script>
 </body>
 </html>
