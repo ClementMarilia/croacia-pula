@@ -238,7 +238,7 @@ header span { grid-column: 1; align-self: start; }
       <li><span class="event-time">22h–4h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/new-years-eve-at-the-forum/">Virada no Fórum</a></h4><p>Entrada gratuita. DJ Plexy às 22h, Bajaga &amp; Instruktori às 23h e Night Express da 1h às 4h.</p></div></li>
       <li><span class="event-time">23h–1h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/citadel-art-park/">Virada no Kaštel</a></h4><p>Entrada gratuita. Hip-hop com Prti Bee Gee no pátio da fortaleza.</p></div></li>
     </ul>
-      <div class="trip-choice"><p id="day-choice"></p><button class="primary" data-open="votar">Escolher onde passar a meia-noite</button></div>
+      <div class="trip-choice"><p id="day-choice"></p><a id="dinner-guide" href="#comer" hidden>Ver lista de compras e jantar na hospedagem</a><button class="primary" data-open="votar">Escolher onde passar a meia-noite</button></div>
     </article>
     <article class="card" id="dia-01" tabindex="-1">
       <p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p>
@@ -278,6 +278,24 @@ header span { grid-column: 1; align-self: start; }
   <div class="guide-links guide-jumps"><a href="#comer">Onde comer</a><a href="#visitar">O que visitar</a><a href="#mapa">Mapa e rotas</a></div>
   <section id="comer" class="guide-group" tabindex="-1" aria-labelledby="comer-title">
     <h3 id="comer-title">Onde comer</h3>
+    <article class="card">
+      <h3>Virada na hospedagem</h3>
+      <p>Com cozinha, planejem <strong>€25–35 para as duas, sem a bebida do brinde</strong>. É uma estimativa de compras, sujeita aos preços da loja.</p>
+      <ul class="prep-list">
+        <li><strong>Entrada:</strong> pão, pršut (presunto curado), queijo e azeitonas.</li>
+        <li><strong>Principal:</strong> fuži com cogumelos, alho e manteiga. Outra massa fresca também funciona.</li>
+        <li><strong>Sobremesa e brinde:</strong> fritule ou doce da padaria e a bebida de vocês.</li>
+        <li><strong>Se só tiver geladeira:</strong> façam uma tábua com frios, queijo, pão e azeitonas.</li>
+      </ul>
+      <p><strong>Compras em 30/12:</strong> Kaufland, Jurja Žakna 3. Para produtos locais, passem no Mercado Municipal na manhã de 31/12. Confiram o horário de fim de ano.</p>
+      <div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaufland+Jurja+%C5%BDakna+3+Pula">Kaufland no Google Maps</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula+City+Market">Mercado no Google Maps</a><a href="https://www.kaufland.hr/usluge/poslovnica/pula-2630.html">Horários do Kaufland</a><a href="https://www.pula-usluge.hr/trznica">Informações do mercado</a></div>
+    </article>
+    <article class="card">
+      <h3>Opção econômica sem cozinhar</h3>
+      <p><strong>Kod Kadre:</strong> ćevapi no pão por €7 (porção pequena) ou €13 (média) no cardápio de delivery consultado. O preço no balcão e a abertura em 31/12 estão a confirmar.</p>
+      <div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kod+Kadre+Pula">Kod Kadre no Google Maps</a><a href="https://wolt.com/en/hrv/pula/restaurant/kod-kadre">Cardápio de delivery</a></div>
+    </article>
+
     <p class="muted">Para 31/12 e 01/01, confirmem diretamente o horário, a reserva e se há menu especial. A abertura nesses dias ainda está a confirmar.</p>
     <div class="grid"><article class="card"><h3>Borgo Istrian Bistro &amp; Wine</h3><p class="muted">Kandlerova 50 · Centro histórico</p><p>Minha primeira opção para jantar antes do Fórum. Cozinha da Ístria com pratos como brudet de frutos do mar.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo%20Istrian%20Bistro%20Kandlerova%2050%20Pula">Ver no mapa</a><a href="tel:+38552735044">Ligar</a><a href="https://borgoistrianbistro.com/">Ver site</a></div></article>
 <article class="card"><h3>Konoba Boccaporta</h3><p class="muted">Dolinka 18 · Fora do centro histórico</p><p>Taberna da Ístria para experimentar fuži com boškarin ou perguntar pela peka, preparo lento sob uma tampa de ferro.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Konoba%20Boccaporta%20Dolinka%2018%20Pula">Ver no mapa</a><a href="tel:+38552506266">Ligar</a></div></article>
@@ -428,7 +446,7 @@ const tasks = [
   'Levar documento do carro, comprovante do seguro e contato da assistência na estrada',
   'Conferir pneus e equipamento de inverno exigido nas estradas do trajeto',
   'Verificar se o trajeto esloveno usa só H5/H6 ou se precisa de e-vinheta',
-  'Reservar jantar de 31/12 e confirmar horário e preço do menu',
+  'Definir o jantar de 31/12: conferir a cozinha e fazer as compras, ou reservar e confirmar o preço do menu',
   'Conferir horários e ingressos dos passeios escolhidos',
   'Baixar os mapas e salvar as reservas para consulta sem internet',
   'Conferir combustível, pressão dos pneus, limpadores e carregador de celular',
@@ -515,6 +533,7 @@ function updateVotes() {
     : 'Aguardando os votos das duas.';
   get('vote-status').textContent = result;
   get('day-choice').textContent = result;
+  get('dinner-guide').hidden = choice?.id !== 'jantar';
   get('home-choice').textContent = choice ? result : 'Fórum, Kaštel ou virada a duas?';
   for (const button of document.querySelectorAll('[data-person]')) {
     button.setAttribute('aria-pressed', String(state.votes[button.dataset.person] === button.dataset.option));
