@@ -653,6 +653,17 @@ const roadStart = get('road-origin');
 const roadEnd = get('road-destination');
 let roadPrefs = {};
 try { roadPrefs = JSON.parse(localStorage.getItem('pula-road-options')) || {}; } catch {}
+if (location.hash.startsWith('#estrada?')) {
+  const addresses = new URLSearchParams(location.hash.slice('#estrada?'.length));
+  const sharedStart = addresses.get('origem')?.trim();
+  const sharedEnd = addresses.get('destino')?.trim();
+  if (sharedStart && sharedEnd && sharedStart.length <= 240 && sharedEnd.length <= 240) {
+    roadPrefs.start = sharedStart;
+    roadPrefs.end = sharedEnd;
+  }
+  history.replaceState(history.state, '', '#estrada');
+  openFromHash();
+}
 roadStart.value = roadPrefs.start || '';
 roadEnd.value = roadPrefs.end || '';
 for (const input of roadInputs) {
