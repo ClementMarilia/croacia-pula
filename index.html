@@ -543,7 +543,7 @@ function updateRoadOptions() {
   const from = start || 'Treviso, Italia';
   const to = end || 'Pula, Croatia';
   const coastal = ['Škofije, Slovenia', 'Koper, Slovenia'];
-  const local = [...coastal, 'Novigrad, Istria', 'Poreč, Croatia', 'Bale, Croatia'];
+  const local = ['Koper, Slovenia', 'Poreč, Croatia', 'Bale, Croatia'];
   for (const link of driveLinks) {
     const back = link.dataset.drive.endsWith('-back');
     const stops = link.dataset.drive.startsWith('d75') ? local : [...coastal, 'Kanfanar interchange A9, Croatia'];
