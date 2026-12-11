@@ -91,14 +91,66 @@ main > section:not(#inicio) { padding-top: clamp(16px, 4vw, 38px); }
 #roteiro article:nth-child(2) { border-inline-start-color: #b8793e; }
 #votes .stack { gap: 7px; padding-top: 12px; border-top: 1px solid var(--line); }
 #votes button { justify-self: start; font-weight: 700; }
-button[aria-pressed="true"], nav button[aria-current="page"] { color: #fffdf7; background: var(--accent); border-color: var(--accent); }
+button[aria-pressed="true"] { color: #fffdf7; background: var(--accent); border-color: var(--accent); }
 #vote-status { margin-top: 10px; }
 #orcamento .card[role="status"] { background: var(--ink); color: #fffdf6; margin-bottom: 14px; }
 #orcamento .card[role="status"] p { display: flex; gap: 12px; justify-content: space-between; }
 #orcamento .card[role="status"] strong { color: var(--gold); }
-nav { position: fixed; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); inset-inline: 0; }
-nav .wrap { display: flex; justify-content: center; gap: 4px; width: min(570px, calc(100% - 20px)); padding: 6px; border: 1px solid var(--line); border-radius: 19px; background: var(--card); box-shadow: 0 8px 26px #173c3729; }
-nav button { flex: 1; min-width: 0; padding-inline: 2px; border-color: transparent; font-size: clamp(.68rem, 2.8vw, .95rem); font-weight: 700; }
+main { padding-bottom: 36px; }
+#app-menu {
+  z-index: 3;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 17px;
+  background: #193444;
+}
+#app-menu button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #bfd1db;
+  text-align: left;
+}
+#app-menu button:hover { background: #254759; color: #fffaf0; }
+#app-menu button[aria-current="page"] { background: #e8c78c; color: #193444; }
+#app-menu svg, .menu-toggle svg { width: 23px; height: 23px; flex: none; }
+#app-menu :focus-visible { outline-color: #fffaf0; outline-offset: 2px; }
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: end;
+  font-weight: 700;
+}
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding-block: 10px; }
+header strong { grid-column: 1; align-self: end; }
+header span { grid-column: 1; align-self: start; }
+.menu-toggle { grid-area: 1 / 2 / span 2 / 3; }
+@media (min-width: 760px) {
+  body { padding-inline-start: 224px; }
+  header { display: flex; padding-block: 0; }
+  .menu-toggle { display: none; }
+  #app-menu { position: fixed; inset: 0 auto 0 0; width: 224px; overflow-y: auto; box-shadow: inset -1px 0 #315364; }
+}
+@media (max-width: 759px) {
+  #app-menu { display: none; }
+  #app-menu.is-open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(250px, 100%);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px #173c3740;
+  }
+  header { position: relative; }
+}
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 28px); }
   header { min-height: 63px; }
@@ -109,7 +161,16 @@ nav button { flex: 1; min-width: 0; padding-inline: 2px; border-color: transpare
 </style>
 </head>
 <body>
-<header class="wrap"><strong>Pula, Croácia</strong><span>2026 / 2027</span></header>
+<header class="wrap"><strong>Pula, Croácia</strong><span>2026 / 2027</span>
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="app-menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h13M4 18h8"/></svg><span>Menu</span></button>
+  <nav id="app-menu" aria-label="Seções do app">
+  <button type="button" data-tab="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+  <button type="button" data-tab="votar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3L12 21l7.5-7.5 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/></svg><span>Votar</span></button>
+  <button type="button" data-tab="roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h13M4 18h8"/></svg><span>Roteiro</span></button>
+  <button type="button" data-tab="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg><span>Guia</span></button>
+  <button type="button" data-tab="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></svg><span>Orçamento</span></button>
+</nav>
+</header>
 <main class="wrap">
 <section id="inicio">
   <article class="hero">
@@ -164,13 +225,7 @@ nav button { flex: 1; min-width: 0; padding-inline: 2px; border-color: transpare
   <p class="muted">Votos, checklist e valores ficam salvos neste navegador.</p>
 </section>
 </main>
-<nav aria-label="Seções do app"><div class="wrap">
-  <button data-tab="inicio" aria-current="page">Início</button>
-  <button data-tab="roteiro">Roteiro</button>
-  <button data-tab="votar">Votar</button>
-  <button data-tab="guia">Guia</button>
-  <button data-tab="orcamento">Orçamento</button>
-</div></nav>
+
 <script>
 const storageKey = 'pula-reveillon-2027';
 const options = [
@@ -202,14 +257,35 @@ function openSection(id, focus = false) {
   window.scrollTo(0, 0);
   if (focus) get(id).querySelector('h2, h1')?.focus({ preventScroll: true });
 }
+const menu = get('app-menu');
+const menuToggle = get('menu-toggle');
+
+function setMenuOpen(open) {
+  menu.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+}
+menuToggle.addEventListener('click', () => {
+  setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+});
 for (const button of document.querySelectorAll('[data-tab], [data-open]')) {
   button.addEventListener('click', () => {
+    setMenuOpen(false);
     const target = button.dataset.tab || button.dataset.open;
     if (location.hash === '#' + target) openSection(target, true);
     else location.hash = target;
   });
 }
 function openFromHash(focus = false) {
+  setMenuOpen(false);
   const target = location.hash.slice(1);
   const day = /^dia-(30|31|01|02)$/.test(target) ? get(target) : null;
   openSection(day ? 'roteiro' : target, focus && !day);
