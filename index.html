@@ -3,47 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111d25">
+<meta name="theme-color" content="#f6f2e9">
 <title>Réveillon em Pula</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#111d25;--panel:#1a2933;--line:#364750;--ink:#f7f2e7;--muted:#c0c9cb;--gold:#ffda8b;font-family:"Instrument Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#233d46,var(--bg) 62%);color:var(--ink);line-height:1.55}
-.wrap{width:min(920px,calc(100% - 32px));margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}
-header strong{letter-spacing:.08em} header span,.muted,small{color:var(--muted)}
-main{padding-bottom:105px} h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 16px}
-h1{font-size:clamp(3rem,9vw,6.6rem)} h2{font-size:clamp(2rem,6vw,3rem)}
-h3,p{margin:0 0 8px} a{color:var(--gold)} button,input,select{font:inherit}
-button,select,input{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-button{cursor:pointer} button:hover{border-color:var(--gold)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.primary,button[aria-pressed="true"],button[aria-current="page"]{background:var(--gold);color:#182128;border-color:var(--gold);font-weight:700}
-.hero{min-height:440px;display:grid;align-items:end;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(0deg,#101920 6%,#101920b8 48%,#10192024),url("https://upload.wikimedia.org/wikipedia/commons/b/b5/Pula_Arena_exterior.jpg") center 48%/cover}
-.hero-content{padding:clamp(24px,6vw,60px)} .hero-content p{margin-bottom:20px}
-.kicker{color:var(--gold);font-size:.82rem;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
-.stack{display:grid;gap:12px;margin:16px 0} .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-label{display:grid;gap:5px} input{max-width:100%;width:100%}
-nav{position:fixed;inset:auto 0 0;padding:10px 8px max(10px,env(safe-area-inset-bottom));background:#111d25f5;border-top:1px solid var(--line)}
-nav .wrap{width:min(640px,100%);display:flex;gap:4px} nav button{flex:1;min-width:0;padding:8px 2px;font-size:clamp(.65rem,2.7vw,.95rem);border-color:transparent}
-summary{cursor:pointer;color:var(--muted)} footer{font-size:.85rem;margin:18px 0}
+:root {
+  color-scheme: light;
+  --paper: #f6f2e9;
+  --card: #fffdf8;
+  --ink: #173c37;
+  --muted: #50635c;
+  --line: #dedfd3;
+  --accent: #20594d;
+  --gold: #f4d398;
+  font: 16px/1.55 "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 76px; }
+header strong { font: 600 1.65rem/1 "Playfair Display", Georgia, serif; }
+header span { color: var(--muted); font-size: .85rem; }
+main { padding-bottom: 106px; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; line-height: 1.12; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(3.55rem, 8.7vw, 7.5rem); letter-spacing: -.055em; }
+h1 em { font-weight: inherit; color: var(--gold); }
+h2 { font-size: clamp(2.6rem, 6vw, 4.65rem); letter-spacing: -.045em; margin-bottom: 16px; }
+h3 { font-size: clamp(1.35rem, 3vw, 2rem); margin-bottom: 9px; }
+a { color: var(--accent); text-underline-offset: .22em; font-weight: 650; }
+button, input, select { font: inherit; }
+button, select, input {
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 14px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid #a35431; outline-offset: 4px; }
+.primary { display: inline-flex; gap: 22px; align-items: center; background: var(--gold); color: #23322a; border-color: transparent; padding: 12px 18px; font-weight: 700; }
+.primary:hover { background: #ffe4b2; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(435px, 51vw, 575px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #173c37;
+  color: #fffaf0;
+}
+.hero img, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero img { object-fit: cover; object-position: center 43%; }
+.hero::after { content: ""; background: linear-gradient(90deg, #102921ed, #1029219c 42%, #1029210d 90%), linear-gradient(0deg,#102921a3,transparent 58%); }
+.hero-content { padding: clamp(25px, 6vw, 72px); }
+.hero-content .kicker { color: var(--gold); margin-bottom: 13px; }
+.hero-content h1 + p { max-width: 32ch; margin: 17px 0 23px; }
+.kicker { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.trip-dates { display: grid; grid-template-columns: repeat(4, 1fr); margin: 15px 0 24px; gap: 1px; border: 1px solid var(--line); border-radius: 15px; background: var(--line); overflow: hidden; }
+.trip-dates button { display: grid; gap: 1px; text-align: left; padding: 12px clamp(8px,2.1vw,22px); border: 0; border-radius: 0; }
+.trip-dates button:hover, .trip-dates button:focus-visible { background: #edf2e8; }
+.trip-dates button:focus-visible { outline-offset: -4px; }
+.trip-dates strong { font-family: "Playfair Display", Georgia, serif; font-size: clamp(.95rem, 2.8vw, 1.45rem); }
+.trip-dates span { color: var(--muted); font-size: clamp(.65rem, 1.8vw, .85rem); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(17px, 3.2vw, 29px); min-width: 0; }
+.card p + a, .card p + button { margin-top: 12px; display: inline-block; }
+.card .kicker { margin-bottom: 8px; }
+.card p + p { margin-top: 8px; }
+.stack { display: grid; gap: 12px; margin: 14px 0; }
+.row { display: flex; gap: 10px; align-items: center; }
+label { display: grid; gap: 7px; }
+input, select { max-width: 100%; }
+input[type="checkbox"] { width: 20px !important; height: 20px; min-height: 0; margin: 0; accent-color: var(--accent); }
+label.row { min-height: 44px; margin: 0; padding-block: 4px; cursor: pointer; }
+.muted, small, summary { color: var(--muted); }
+footer { margin-top: 20px; font-size: .85rem; }
+summary { cursor: pointer; }
+main > section:not(#inicio) { padding-top: clamp(16px, 4vw, 38px); }
+#roteiro .stack, #votar .card, #guia .card { margin-top: 10px; }
+#roteiro article { border-inline-start: 4px solid #739682; scroll-margin-top: 15px; }
+#roteiro article:nth-child(2) { border-inline-start-color: #b8793e; }
+#votes .stack { gap: 7px; padding-top: 12px; border-top: 1px solid var(--line); }
+#votes button { justify-self: start; font-weight: 700; }
+button[aria-pressed="true"], nav button[aria-current="page"] { color: #fffdf7; background: var(--accent); border-color: var(--accent); }
+#vote-status { margin-top: 10px; }
+#orcamento .card[role="status"] { background: var(--ink); color: #fffdf6; margin-bottom: 14px; }
+#orcamento .card[role="status"] p { display: flex; gap: 12px; justify-content: space-between; }
+#orcamento .card[role="status"] strong { color: var(--gold); }
+nav { position: fixed; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); inset-inline: 0; }
+nav .wrap { display: flex; justify-content: center; gap: 4px; width: min(570px, calc(100% - 20px)); padding: 6px; border: 1px solid var(--line); border-radius: 19px; background: var(--card); box-shadow: 0 8px 26px #173c3729; }
+nav button { flex: 1; min-width: 0; padding-inline: 2px; border-color: transparent; font-size: clamp(.68rem, 2.8vw, .95rem); font-weight: 700; }
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 28px); }
+  header { min-height: 63px; }
+  .hero { border-radius: 19px; }
+  .hero::after { background: linear-gradient(0deg,#102921 7%,#10292180 64%,#10292116); }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+}
 </style>
 </head>
 <body>
-<header class="wrap"><strong>PULA · CROÁCIA</strong><span>2026 / 2027</span></header>
+<header class="wrap"><strong>Pula, Croácia</strong><span>2026 / 2027</span></header>
 <main class="wrap">
 <section id="inicio">
-  <article class="hero"><div class="hero-content">
-    <p class="kicker">30 de dezembro a 2 de janeiro · duas viajantes</p>
-    <h1 tabindex="-1">Réveillon<br>em Pula</h1>
+  <article class="hero">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Pula_Arena_exterior.jpg" alt="Fachada da Arena romana de Pula" fetchpriority="high">
+  <div class="hero-content">
+    <p class="kicker">30 dez a 2 jan · Viagem a duas</p>
+    <h1 tabindex="-1">Réveillon<br><em>em Pula</em></h1>
     <p>Quatro dias na Ístria, com a virada no centro histórico.</p>
     <button class="primary" data-open="votar">Escolher a virada →</button>
   </div></article>
+  <div class="trip-dates" role="group" aria-label="Dias da viagem">
+    <button data-day="dia-30"><strong>30 dez</strong><span>Chegada</span></button>
+    <button data-day="dia-31"><strong>31 dez</strong><span>Réveillon</span></button>
+    <button data-day="dia-01"><strong>1 jan</strong><span>Lungomare</span></button>
+    <button data-day="dia-02"><strong>2 jan</strong><span>Retorno</span></button>
+  </div>
   <div class="grid">
-    <article class="card"><p class="kicker">31 de dezembro</p><h3>Virada em Pula</h3><p id="home-choice"></p></article>
+    <article class="card"><p class="kicker">31 de dezembro</p><h3>Virada em Pula</h3><p id="home-choice"></p><button data-open="votar">Ver opções →</button></article>
     <article class="card"><p class="kicker">Planejamento</p><h3>Antes de sair</h3><div id="checklist" class="stack"></div></article>
   </div>
   <footer><details><summary>Crédito da foto</summary><a href="https://commons.wikimedia.org/wiki/File:Pula_Arena_exterior.jpg">Pula Arena exterior · WorldTravleerAndPhotoTaker</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto recortada na capa.</details></footer>
@@ -51,10 +135,10 @@ summary{cursor:pointer;color:var(--muted)} footer{font-size:.85rem;margin:18px 0
 <section id="roteiro" hidden>
   <h2 tabindex="-1">Roteiro</h2>
   <div class="stack">
-    <article class="card"><p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e caminhada pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula+Arena&amp;destination=Forum,+Pula&amp;travelmode=walking">Ver caminhada no mapa</a></article>
-    <article class="card"><p class="kicker">Qui · 31/12</p><h3>Noite da virada</h3><p>Durante o dia, Gustafi se apresenta na Arena. Para a noite, escolham a programação de vocês.</p><p id="day-choice"></p><a href="https://www.visitpula.hr/event/advent-in-pula-2026/">Programação publicada pelo Visit Pula</a></article>
-    <article class="card"><p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Manhã sem pressa. Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p></article>
-    <article class="card"><p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Check-out e, se houver tempo, passagem pela Arena antes de seguir viagem.</p></article>
+    <article class="card" id="dia-30" tabindex="-1"><p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e caminhada pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula+Arena&amp;destination=Forum,+Pula&amp;travelmode=walking">Ver caminhada no mapa</a></article>
+    <article class="card" id="dia-31" tabindex="-1"><p class="kicker">Qui · 31/12</p><h3>Noite da virada</h3><p>Durante o dia, Gustafi se apresenta na Arena. Para a noite, escolham a programação de vocês.</p><p id="day-choice"></p><a href="https://www.visitpula.hr/event/advent-in-pula-2026/">Programação publicada pelo Visit Pula</a></article>
+    <article class="card" id="dia-01" tabindex="-1"><p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Manhã sem pressa. Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p></article>
+    <article class="card" id="dia-02" tabindex="-1"><p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Check-out e, se houver tempo, passagem pela Arena antes de seguir viagem.</p></article>
   </div>
 </section>
 <section id="votar" hidden>
@@ -125,8 +209,20 @@ for (const button of document.querySelectorAll('[data-tab], [data-open]')) {
     else location.hash = target;
   });
 }
-window.addEventListener('hashchange', () => openSection(location.hash.slice(1), true));
-openSection(location.hash.slice(1));
+function openFromHash(focus = false) {
+  const target = location.hash.slice(1);
+  const day = /^dia-(30|31|01|02)$/.test(target) ? get(target) : null;
+  openSection(day ? 'roteiro' : target, focus && !day);
+  if (day) {
+    day.scrollIntoView({ block: 'start' });
+    if (focus) day.focus({ preventScroll: true });
+  }
+}
+for (const button of document.querySelectorAll('[data-day]')) {
+  button.addEventListener('click', () => { location.hash = button.dataset.day; });
+}
+window.addEventListener('hashchange', () => openFromHash(true));
+openFromHash();
 
 get('votes').innerHTML = people.map((person, index) => `
   <article class="card"><h3>${person}</h3>
