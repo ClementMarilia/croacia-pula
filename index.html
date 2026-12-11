@@ -165,6 +165,14 @@ header span { grid-column: 1; align-self: start; }
 .event-time { font-size: .85rem; font-weight: 700; color: var(--accent); }
 .trip-choice { display: grid; justify-items: start; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 @media (max-width: 480px) { .event-list li { grid-template-columns: 1fr; } }
+.guide-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.guide-jumps { margin-bottom: 22px; }
+.guide-group { margin-block: 25px; scroll-margin-top: 15px; }
+.dish-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 10px 24px; }
+.dish-list dt { font-weight: 700; }
+.dish-list dd { margin: 0; color: var(--muted); }
+.pula-map { width: 100%; height: clamp(280px, 52vw, 460px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.map-places { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 8px 20px; padding-left: 20px; margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -175,6 +183,7 @@ header span { grid-column: 1; align-self: start; }
   <button type="button" data-tab="votar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3L12 21l7.5-7.5 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/></svg><span>Votar</span></button>
   <button type="button" data-tab="roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h13M4 18h8"/></svg><span>Roteiro</span></button>
   <button type="button" data-tab="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg><span>Guia</span></button>
+  <button type="button" data-tab="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mapa</span></button>
   <button type="button" data-tab="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></svg><span>Orçamento</span></button>
 </nav>
 </header>
@@ -202,6 +211,7 @@ header span { grid-column: 1; align-self: start; }
 </section>
 <section id="roteiro" hidden>
   <h2 tabindex="-1">Roteiro</h2>
+  <div class="guide-links guide-jumps"><a href="#comer">Onde comer</a><a href="#visitar">O que visitar</a><a href="#mapa">Mapa e rotas</a></div>
   <p class="muted">Horários locais de Pula. Cada evento tem um link para a programação oficial.</p>
   <div class="stack">
     <article class="card" id="dia-30" tabindex="-1">
@@ -258,12 +268,46 @@ header span { grid-column: 1; align-self: start; }
 </section>
 <section id="guia" hidden>
   <h2 tabindex="-1">Guia de Pula</h2>
+  <div class="guide-links guide-jumps"><a href="#comer">Onde comer</a><a href="#visitar">O que visitar</a><a href="#mapa">Mapa e rotas</a></div>
+  <section id="comer" class="guide-group" tabindex="-1" aria-labelledby="comer-title">
+    <h3 id="comer-title">Onde comer</h3>
+    <p class="muted">Para 31/12 e 01/01, confirmem diretamente o horário, a reserva e se há menu especial. A abertura nesses dias ainda está a confirmar.</p>
+    <div class="grid"><article class="card"><h3>Borgo Istrian Bistro &amp; Wine</h3><p class="muted">Kandlerova 50 · Centro histórico</p><p>Minha primeira opção para jantar antes do Fórum. Cozinha da Ístria com pratos como brudet de frutos do mar.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo%20Istrian%20Bistro%20Kandlerova%2050%20Pula">Ver no mapa</a><a href="tel:+38552735044">Ligar</a><a href="https://borgoistrianbistro.com/">Ver site</a></div></article>
+<article class="card"><h3>Konoba Boccaporta</h3><p class="muted">Dolinka 18 · Fora do centro histórico</p><p>Taberna da Ístria para experimentar fuži com boškarin ou perguntar pela peka, preparo lento sob uma tampa de ferro.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Konoba%20Boccaporta%20Dolinka%2018%20Pula">Ver no mapa</a><a href="tel:+38552506266">Ligar</a></div></article>
+<article class="card"><h3>Farabuto</h3><p class="muted">Sisplac 15 · Bairro de Stoja</p><p>Opção para um jantar de peixe e frutos do mar. Combina com um passeio pelo Lungomare, se os horários encaixarem.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Farabuto%20Sisplac%2015%20Pula">Ver no mapa</a><a href="tel:+38552386074">Ligar</a><a href="https://pulainfo.hr/where/restaurants/">Ver site</a></div></article></div>
+    <article class="card">
+      <h3>O que pedir na Ístria</h3>
+      <dl class="dish-list">
+        <div><dt>Fuži</dt><dd>Massa artesanal da Ístria. Procurem com ragu ou com trufas.</dd></div>
+        <div><dt>Boškarin</dt><dd>Carne de bovino típico da Ístria, que pode aparecer como ragu com massa.</dd></div>
+        <div><dt>Brudet</dt><dd>Ensopado adriático de peixe ou frutos do mar.</dd></div>
+        <div><dt>Maneštra</dt><dd>Sopa ou ensopado regional de legumes, às vezes com carne defumada.</dd></div>
+        <div><dt>Fritule</dt><dd>Bolinhos fritos típicos das festas. Procurem no Art Park.</dd></div>
+        <div><dt>Malvazija</dt><dd>Vinho branco da região.</dd></div>
+      </dl>
+      <a href="https://www.istra.hr/en/business-information/istria-in-media/Istria-TOP/804">Gastronomia da Ístria</a>
+    </article>
+  </section>
+  <section id="visitar" class="guide-group" tabindex="-1" aria-labelledby="visitar-title">
+    <h3 id="visitar-title">O que visitar</h3>
+    <div class="grid"><article class="card"><h3>Arena de Pula</h3><p>Anfiteatro romano e cenário dos shows do Advento. Vale ver a fachada mesmo se vocês não entrarem.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20Arena">Ver no mapa</a><a href="https://www.arenapula.hr/en/visitor-info/">Informações da visita</a></div></article>
+<article class="card"><h3>Fórum e Templo de Augusto</h3><p>Praça romana onde acontece a festa principal de 31/12.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Forum%20Pula%20Croatia">Ver no mapa</a><a href="https://www.visitpula.hr/see-do/piazza-foro-forum-square/">Informações da visita</a></div></article>
+<article class="card"><h3>Arco dos Sérgios</h3><p>Arco romano ao ar livre, com acesso gratuito, para encaixar na caminhada pelo centro.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Arch%20of%20the%20Sergii%20Pula">Ver no mapa</a><a href="https://www.ami-pula.hr/en/locations/sites-in-pula/arch-of-the-sergii/">Informações da visita</a></div></article>
+<article class="card"><h3>Kaštel e Zerostrasse</h3><p>A fortaleza fica no alto do centro histórico. A Zerostrasse é uma rede de túneis sob a cidade. Consultem o horário de visita dos túneis.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Zerostrasse%20Pula">Ver no mapa</a><a href="https://www.visitpula.hr/see-do/zerostrasse/">Informações da visita</a></div></article>
+<article class="card"><h3>Mercado municipal</h3><p>Parada para ver produtos locais. Em 31/12 há música ao vivo das 10h30 às 12h30.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20City%20Market">Ver no mapa</a><a href="https://adventupuli.hr/en/dogadaj/vesna-nezic-ruzic-anelidi/">Informações da visita</a></div></article>
+<article class="card"><h3>Lungomare</h3><p>Passeio à beira-mar. Comecem por Valkane e caminhem no sentido de Gortanova uvala, se o tempo ajudar.</p><div class="guide-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Valkane%20Beach%20Pula">Ver no mapa</a></div></article></div>
+  </section>
+</section>
+<section id="mapa" hidden>
+  <h2 tabindex="-1">Mapa de Pula</h2>
+  <iframe class="pula-map" title="Mapa interativo de Pula no OpenStreetMap" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=13.814%2C44.845%2C13.865%2C44.880&amp;layer=mapnik"></iframe>
+  <p><a href="https://www.openstreetmap.org/#map=14/44.863/13.839">Abrir OpenStreetMap</a></p>
   <div class="grid">
-    <article class="card"><h3>Arena de Pula</h3><p>Anfiteatro romano e ponto da celebração diurna de 31/12. Consulte o calendário antes de programar a visita.</p><a href="https://www.ami-pula.hr/en/visit-the-museum/programs/74/klizaliste-u-areni/">Agenda da Arena</a></article>
-    <article class="card"><h3>Fórum e Templo de Augusto</h3><p>Passeio pelo centro histórico e local da celebração principal da virada.</p><a href="https://www.visitpula.hr/see-do/piazza-foro-forum-square/">Ver local no Visit Pula</a></article>
-    <article class="card"><h3>Kaštel</h3><p>Fortaleza no centro de Pula e local da programação alternativa da virada.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ka%C5%A1tel+Pula">Abrir mapa</a></article>
-    <article class="card"><h3>Lungomare</h3><p>Caminhada ao ar livre à beira-mar.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lungomare+Pula">Abrir mapa</a></article>
+    <article class="card"><h3>Centro a pé</h3><p>Arena → Fórum → Arco dos Sérgios → Mercado Municipal.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula%20Arena&amp;destination=Pula%20City%20Market&amp;travelmode=walking&amp;waypoints=Forum%20Pula%20Croatia%7CArch%20of%20the%20Sergii%20Pula">Abrir rota no Google Maps</a></article>
+    <article class="card"><h3>Lungomare</h3><p>Caminhada pela costa de Valkane a Gortanova uvala.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Valkane%20Beach%20Pula&amp;destination=Gortanova%20uvala%20Pula&amp;travelmode=walking">Abrir rota no Google Maps</a></article>
+    <article class="card"><h3>Do jantar à virada</h3><p>Caminhada do Borgo até o Fórum, se vocês escolherem jantar no centro.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Borgo%20Istrian%20Bistro%20Kandlerova%2050%20Pula&amp;destination=Forum%20Pula%20Croatia&amp;travelmode=walking">Abrir rota no Google Maps</a></article>
   </div>
+  <div class="card"><h3>Localizar no mapa</h3><ul class="map-places"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20Arena">Arena de Pula</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Forum%20Pula%20Croatia">Fórum e Templo de Augusto</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Arch%20of%20the%20Sergii%20Pula">Arco dos Sérgios</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Zerostrasse%20Pula">Kaštel e Zerostrasse</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20City%20Market">Mercado municipal</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Valkane%20Beach%20Pula">Lungomare</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pula%20Castle%20Croatia">Kaštel</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo%20Istrian%20Bistro%20Kandlerova%2050%20Pula">Borgo Istrian Bistro &amp; Wine</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Konoba%20Boccaporta%20Dolinka%2018%20Pula">Konoba Boccaporta</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Farabuto%20Sisplac%2015%20Pula">Farabuto</a></li></ul></div>
 </section>
 <section id="orcamento" hidden>
   <h2 tabindex="-1">Orçamento</h2>
@@ -335,11 +379,13 @@ for (const button of document.querySelectorAll('[data-tab], [data-open]')) {
 function openFromHash(focus = false) {
   setMenuOpen(false);
   const target = location.hash.slice(1);
-  const day = /^dia-(30|31|01|02)$/.test(target) ? get(target) : null;
-  openSection(day ? 'roteiro' : target, focus && !day);
-  if (day) {
-    day.scrollIntoView({ block: 'start' });
-    if (focus) day.focus({ preventScroll: true });
+  const detailSection = ['comer', 'visitar'].includes(target) ? 'guia'
+    : /^dia-(30|31|01|02)$/.test(target) ? 'roteiro' : null;
+  openSection(detailSection || target, focus && !detailSection);
+  if (detailSection) {
+    const detail = get(target);
+    detail.scrollIntoView({ block: 'start' });
+    if (focus) detail.focus({ preventScroll: true });
   }
 }
 for (const button of document.querySelectorAll('[data-day]')) {
