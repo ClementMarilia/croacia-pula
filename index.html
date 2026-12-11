@@ -158,6 +158,13 @@ header span { grid-column: 1; align-self: start; }
   .hero::after { background: linear-gradient(0deg,#102921 7%,#10292180 64%,#10292116); }
   .grid { grid-template-columns: 1fr; gap: 10px; }
 }
+.event-list { display: grid; gap: 0; list-style: none; margin: 14px 0; padding: 0; }
+.event-list li { display: grid; grid-template-columns: minmax(100px, 145px) 1fr; gap: 6px 15px; border-top: 1px solid var(--line); padding-block: 12px; }
+.event-list h4 { margin: 0 0 3px; font-size: 1rem; }
+.event-list p { color: var(--muted); }
+.event-time { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.trip-choice { display: grid; justify-items: start; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .event-list li { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -195,16 +202,57 @@ header span { grid-column: 1; align-self: start; }
 </section>
 <section id="roteiro" hidden>
   <h2 tabindex="-1">Roteiro</h2>
+  <p class="muted">Horários locais de Pula. Cada evento tem um link para a programação oficial.</p>
   <div class="stack">
-    <article class="card" id="dia-30" tabindex="-1"><p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e caminhada pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula+Arena&amp;destination=Forum,+Pula&amp;travelmode=walking">Ver caminhada no mapa</a></article>
-    <article class="card" id="dia-31" tabindex="-1"><p class="kicker">Qui · 31/12</p><h3>Noite da virada</h3><p>Durante o dia, Gustafi se apresenta na Arena. Para a noite, escolham a programação de vocês.</p><p id="day-choice"></p><a href="https://www.visitpula.hr/event/advent-in-pula-2026/">Programação publicada pelo Visit Pula</a></article>
-    <article class="card" id="dia-01" tabindex="-1"><p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Manhã sem pressa. Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p></article>
-    <article class="card" id="dia-02" tabindex="-1"><p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Check-out e, se houver tempo, passagem pela Arena antes de seguir viagem.</p></article>
+    <article class="card" id="dia-30" tabindex="-1">
+      <p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e passeio a pé pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p>
+      <ul class="event-list">
+      <li><span class="event-time">17h–18h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/svilart-aerial-acrobatic-air-flame-aerial-silks-dance/">Air & Flame</a></h4><p>Acrobacia em tecido aéreo. Vale se vocês chegarem a tempo.</p></div></li>
+      <li><span class="event-time">20h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/atomsko-skloniste/">Atomsko Sklonište</a></h4><p>Show de rock em frente à Arena.</p></div></li>
+    </ul>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula+Arena&amp;destination=Forum,+Pula&amp;travelmode=walking">Ver caminhada no mapa</a>
+    </article>
+    <article class="card" id="dia-31" tabindex="-1">
+      <p class="kicker">Qui · 31/12</p><h3>Dia da virada</h3><p>Escolham um programa para a manhã. Para a noite, dá para jantar a duas e depois seguir para a festa escolhida.</p>
+      <ul class="event-list">
+      <li><span class="event-time">10h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/citadel-art-park/">DJs no Kaštel</a></h4><p>Pré-virada no pátio da fortaleza com Jericho e Damian.</p></div></li>
+      <li><span class="event-time">10h30–12h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/vesna-nezic-ruzic-anelidi/">Música no mercado municipal</a></h4><p>Vesna Nežić-Ružić e Anelidi tocam sucessos da região.</p></div></li>
+      <li><span class="event-time">11h–13h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/gustafi/">Gustafi em frente à Arena</a></h4><p>Música da Ístria com rock e blues. Contagem regressiva às 12h.</p></div></li>
+      <li><span class="event-time">22h–4h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/new-years-eve-at-the-forum/">Virada no Fórum</a></h4><p>Entrada gratuita. DJ Plexy às 22h, Bajaga &amp; Instruktori às 23h e Night Express da 1h às 4h.</p></div></li>
+      <li><span class="event-time">23h–1h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/citadel-art-park/">Virada no Kaštel</a></h4><p>Entrada gratuita. Hip-hop com Prti Bee Gee no pátio da fortaleza.</p></div></li>
+    </ul>
+      <div class="trip-choice"><p id="day-choice"></p><button class="primary" data-open="votar">Escolher onde passar a meia-noite</button></div>
+    </article>
+    <article class="card" id="dia-01" tabindex="-1">
+      <p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p>
+      <ul class="event-list">
+      <li><span class="event-time">16h–23h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/ice-rink/">Patinação na Arena</a></h4><p>Tarifa padrão de €7 de entrada + €2 de aluguel de patins por pessoa (€18 para as duas com aluguel).</p></div></li>
+      <li><span class="event-time">20h30–22h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/tacoor/">Tacoor</a></h4><p>Show de funk e hip-hop em frente à Arena.</p></div></li>
+    </ul>
+      
+    </article>
+    <article class="card" id="dia-02" tabindex="-1">
+      <p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Façam o check-out e escolham um passeio conforme o horário da volta.</p>
+      <ul class="event-list">
+      <li><span class="event-time">10h–23h</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/ferris-wheel/">Roda-gigante</a></h4><p>€8 por pessoa (€16 para as duas). O passeio dura cerca de 5 a 7 minutos.</p></div></li>
+      <li><span class="event-time">20h30</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/griff-zucchero-celebration-band/">Griff &amp; Zucchero Celebration Band</a></h4><p>Tributo a Zucchero em frente à Arena, se vocês ainda estiverem em Pula.</p></div></li>
+    </ul>
+      
+    </article>
+    <article class="card">
+      <h3>Passeios para encaixar em outros dias</h3>
+      <ul class="event-list">
+      <li><span class="event-time">€8 por pessoa</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/ferris-wheel/">Roda-gigante</a></h4><p>Abre normalmente das 15h às 22h em dias úteis e das 10h às 23h em fins de semana e feriados.</p></div></li>
+      <li><span class="event-time">€7 + €2 por pessoa</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/ice-rink/">Patinação na Arena</a></h4><p>Entrada na tarifa padrão e aluguel de patins, respectivamente. Em 31/12, abre das 10h às 16h.</p></div></li>
+      <li><span class="event-time">Pátio da fortaleza</span><div><h4><a href="https://adventupuli.hr/en/dogadaj/citadel-art-park/">Art Park no Kaštel</a></h4><p>Cenário de vila portuária, tendas aquecidas, vinho quente e fritule, bolinhos típicos croatas.</p></div></li>
+    </ul>
+    </article>
+    <p><a href="https://adventupuli.hr/en/sva-dogadanja/">Ver todos os eventos no Advent in Pula</a></p>
   </div>
 </section>
 <section id="votar" hidden>
-  <h2 tabindex="-1">Escolhas da virada</h2>
-  <p class="muted">Cada uma pode votar em uma opção. Se escolherem opções diferentes, combinem a decisão final.</p>
+  <h2 tabindex="-1">Onde passar a meia-noite?</h2>
+  <p class="muted">Cada uma pode votar em uma opção para a meia-noite. Vocês podem jantar antes de ir à festa. Se os votos forem diferentes, escolham juntas na decisão final.</p>
   <div class="grid" id="votes"></div>
   <div class="card"><label for="decision">Decisão final</label><select id="decision"><option value="">Usar o resultado dos votos</option></select><p id="vote-status" role="status"></p></div>
 </section>
@@ -229,9 +277,9 @@ header span { grid-column: 1; align-self: start; }
 <script>
 const storageKey = 'pula-reveillon-2027';
 const options = [
-  { id: 'forum', name: 'Fórum', description: 'Bajaga & Instruktori e Night Express na celebração principal.' },
-  { id: 'kastel', name: 'Kaštel', description: 'Programação alternativa com Prti Bee Gee.' },
-  { id: 'jantar', name: 'Jantar a duas', description: 'Uma virada tranquila. Restaurante e reserva a definir.' },
+  { id: 'forum', name: 'Fórum', description: 'Virada principal na praça, com entrada gratuita. DJ às 22h, Bajaga & Instruktori às 23h e Night Express à 1h.' },
+  { id: 'kastel', name: 'Kaštel', description: 'Virada gratuita no pátio da fortaleza, com hip-hop de Prti Bee Gee das 23h à 1h.' },
+  { id: 'jantar', name: 'Virada a duas', description: 'Passar a meia-noite juntas, com jantar ou brinde. Local, preço e reserva a definir.' },
 ];
 const categories = ['Hospedagem', 'Transporte', 'Alimentação', 'Passeios', 'Extras'];
 const tasks = ['Confirmar hospedagem', 'Definir transporte', 'Escolher a virada'];
@@ -315,7 +363,7 @@ function updateVotes() {
     : 'Aguardando os votos das duas.';
   get('vote-status').textContent = result;
   get('day-choice').textContent = result;
-  get('home-choice').textContent = choice ? result : 'Fórum, Kaštel ou jantar a duas?';
+  get('home-choice').textContent = choice ? result : 'Fórum, Kaštel ou virada a duas?';
   for (const button of document.querySelectorAll('[data-person]')) {
     button.setAttribute('aria-pressed', String(state.votes[button.dataset.person] === button.dataset.option));
   }
