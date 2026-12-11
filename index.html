@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f2e9">
 <title>Réveillon em Pula</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/pula-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
 <style>
 :root {
@@ -179,6 +181,9 @@ header span { grid-column: 1; align-self: start; }
 .prep-list li + li { margin-top: 8px; }
 #checklist .row { align-items: flex-start; }
 #checklist input { flex: 0 0 20px; margin-top: 2px; }
+.install-app { margin: 15px 0; }
+.install-app summary { color: var(--accent); font-weight: 700; min-height: 28px; }
+.install-app p, .install-app button { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -210,6 +215,12 @@ header span { grid-column: 1; align-self: start; }
     <button data-day="dia-01"><strong>1 jan</strong><span>Lungomare</span></button>
     <button data-day="dia-02"><strong>2 jan</strong><span>Retorno</span></button>
   </div>
+  <details class="card install-app" id="install-app">
+    <summary>Instalar no celular</summary>
+    <p><strong>Android (Chrome):</strong> abra o menu ⋮ e escolha <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>.</p>
+    <p><strong>iPhone (Safari):</strong> toque em Compartilhar e escolha <em>Adicionar à Tela de Início</em>. Se aparecer <em>Abrir como App</em>, deixe a opção ativada.</p>
+    <button id="install-button" type="button" class="primary" hidden>Instalar Réveillon em Pula</button>
+  </details>
   <div class="grid">
     <article class="card"><p class="kicker">31 de dezembro</p><h3>Virada em Pula</h3><p id="home-choice"></p><button data-open="votar">Ver opções →</button></article>
     <article class="card"><p class="kicker">Planejamento</p><h3>Antes de sair</h3><p>Documentos, carro, pedágios, ingressos e reservas.</p><div class="guide-links"><a href="#preparativos">Abrir checklist da viagem</a></div></article>
@@ -423,7 +434,19 @@ header span { grid-column: 1; align-self: start; }
 <section id="orcamento" hidden>
   <h2 tabindex="-1">Orçamento</h2>
   <p class="muted">Preencham o valor total de cada despesa para as duas, em euros.</p>
-  <div class="grid" id="costs"></div>
+  <div class="card">
+  <label for="budget-route">Transporte no orçamento</label>
+  <select id="budget-route">
+    <option value="fast">A9 na ida e na volta</option>
+    <option value="coast">D75 na ida e na volta</option>
+    <option value="mixed">A9 na ida + D75 na volta</option>
+    <option value="reverse">D75 na ida + A9 na volta</option>
+    <option value="manual">Informar outro valor</option>
+  </select>
+  <p id="budget-road-breakdown" class="muted" role="status"></p>
+  <a href="#estrada">Ajustar combustível e pedágios</a>
+</div>
+<div class="grid" id="costs"></div>
   <div class="card" role="status"><p>Total informado <strong id="total"></strong></p><p>Por pessoa <strong id="per-person"></strong></p></div>
   <p class="muted">Votos, checklist e valores ficam salvos neste navegador.</p>
 </section>
@@ -568,8 +591,23 @@ for (const [index, task] of tasks.entries()) {
   label.append(input, task);
   get('checklist').append(label);
 }
-function updateBudget() {
-  const cents = categories.reduce((sum, name) => sum + (state.costs[name] || 0), 0);
+const budgetRoute = get('budget-route');
+budgetRoute.value = saved.budgetRoute || ('Transporte' in state.costs ? 'manual' : 'fast');
+let roadBudget;
+let transportInput;
+function updateBudget(refreshTransport = true) {
+  const manual = budgetRoute.value === 'manual';
+  const estimate = roadBudget?.[budgetRoute.value];
+  const roadCents = manual ? state.costs.Transporte || 0 : Math.round((estimate?.total || 0) * 100);
+  const cents = categories.reduce((sum, name) => sum + (name === 'Transporte' ? roadCents : state.costs[name] || 0), 0);
+  get('budget-road-breakdown').textContent = manual ? 'Valor de transporte informado por vocês.'
+    : estimate ? `Combustível ${money.format(estimate.fuel)} + pedágios ${money.format(estimate.tolls)} (estimativa para o carro).`
+    : 'Preencham os valores da simulação para incluir o transporte.';
+  if (transportInput && refreshTransport) {
+    transportInput.readOnly = !manual;
+    transportInput.value = manual ? (state.costs.Transporte ?? '') === '' ? '' : state.costs.Transporte / 100
+      : estimate ? (roadCents / 100).toFixed(2) : '';
+  }
   get('total').textContent = money.format(cents / 100);
   get('per-person').textContent = money.format(cents / 200);
 }
@@ -590,14 +628,22 @@ for (const category of categories) {
     if (input.value === '') delete state.costs[category];
     else state.costs[category] = Math.round(input.valueAsNumber * 100);
     save();
-    updateBudget();
+    if (category !== 'Transporte') updateBudget();
+    else updateBudget(false);
   });
   input.addEventListener('blur', () => {
     if (!input.validity.valid) input.value = category in state.costs ? state.costs[category] / 100 : '';
   });
+  if (category === 'Transporte') transportInput = input;
   label.append(input);
   get('costs').append(label);
 }
+budgetRoute.addEventListener('change', () => {
+  state.budgetRoute = budgetRoute.value;
+  save();
+  updateBudget();
+});
+state.budgetRoute = budgetRoute.value;
 updateBudget();
 
 const driveLinks = [...document.querySelectorAll('[data-drive]')];
@@ -642,6 +688,8 @@ function updateRoadOptions() {
   const results = [...get('road-results').querySelectorAll('dd')];
   if (roadInputs.some(input => !input.validity.valid || input.value === '')) {
     for (const result of results) result.textContent = 'Preencha os valores da simulação';
+    roadBudget = undefined;
+    updateBudget();
     return;
   }
   const { consumption, fuel, italy, croatia, fastKm, coastKm } =
@@ -650,12 +698,36 @@ function updateRoadOptions() {
   const coastFuel = coastKm * consumption / 100 * fuel;
   const fast = fastFuel + italy + croatia;
   const coast = coastFuel + italy;
+  const mixed = { total: fast + coast, fuel: fastFuel + coastFuel, tolls: 2 * italy + croatia };
+  roadBudget = {
+    fast: { total: fast * 2, fuel: fastFuel * 2, tolls: 2 * (italy + croatia) },
+    coast: { total: coast * 2, fuel: coastFuel * 2, tolls: 2 * italy },
+    mixed, reverse: mixed,
+  };
+  updateBudget();
   for (const [index, amount] of [fastFuel, coastFuel, fast, coast, fast * 2, coast * 2, fast + coast].entries()) {
     results[index].textContent = money.format(amount);
   }
 }
 for (const input of [roadStart, roadEnd, ...roadInputs]) input.addEventListener('input', updateRoadOptions);
 updateRoadOptions();
+const installHelp = get('install-app');
+const installButton = get('install-button');
+let installPrompt;
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) installHelp.hidden = true;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  const prompt = installPrompt;
+  installPrompt = null;
+  installButton.hidden = true;
+  try { await prompt.prompt(); } catch {}
+});
+window.addEventListener('appinstalled', () => { installHelp.hidden = true; });
 </script>
 </body>
 </html>
