@@ -184,6 +184,7 @@ header span { grid-column: 1; align-self: start; }
 .install-app { margin: 15px 0; }
 .install-app summary { color: var(--accent); font-weight: 700; min-height: 28px; }
 .install-app p, .install-app button { margin-top: 8px; }
+.sync-refresh { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -215,6 +216,15 @@ header span { grid-column: 1; align-self: start; }
     <button data-day="dia-01"><strong>1 jan</strong><span>Lungomare</span></button>
     <button data-day="dia-02"><strong>2 jan</strong><span>Retorno</span></button>
   </div>
+  <article class="card install-app" aria-labelledby="sync-title">
+    <h3 id="sync-title">Viagem compartilhada</h3>
+    <p id="sync-status" role="status">Abra o link privado ou informe o código para sincronizar entre os aparelhos.</p>
+    <form id="sync-form" class="guide-links">
+      <input id="sync-code" type="password" aria-label="Código de acesso" placeholder="Código de acesso" maxlength="32" autocomplete="off" required>
+      <button type="submit">Conectar</button>
+    </form>
+    <button id="sync-now" type="button" class="sync-refresh">Atualizar agora</button>
+  </article>
   <details class="card install-app" id="install-app">
     <summary>Instalar no celular</summary>
     <p><strong>Android (Chrome):</strong> abra o menu ⋮ e escolha <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>.</p>
@@ -365,10 +375,10 @@ header span { grid-column: 1; align-self: start; }
     </div>
     <h3 class="road-subheading">Endereços da viagem</h3>
     <div class="grid">
-      <label>Saída em Treviso <input id="road-origin" autocomplete="off" placeholder="Treviso, Itália"></label>
-      <label>Destino em Pula <input id="road-destination" autocomplete="off" placeholder="Pula, Croácia"></label>
+      <label>Saída em Treviso <input id="road-origin" maxlength="240" autocomplete="off" placeholder="Treviso, Itália"></label>
+      <label>Destino em Pula <input id="road-destination" maxlength="240" autocomplete="off" placeholder="Pula, Croácia"></label>
     </div>
-    <p class="muted">Os endereços ficam salvos neste navegador e são usados pelo Google Maps ou pelo Waze quando vocês abrem o respectivo link.</p>
+    <p class="muted">Com a viagem conectada, os endereços são compartilhados entre os aparelhos. O Google Maps ou o Waze recebe o destino ao abrir a rota.</p>
     <h3 class="road-subheading">Quanto custa para as duas?</h3>
     <p>Simulação em euros para o carro inteiro. Os valores iniciais de combustível e pedágio são hipóteses editáveis. Os 285 km da D75 são um cenário de planejamento, sem medição do itinerário. A estimativa exclui estacionamento e alimentação.</p>
     <div class="grid">
@@ -426,7 +436,7 @@ header span { grid-column: 1; align-self: start; }
   </div>
   <article class="card">
     <h3>Checklist da Marilia e da Nathalia</h3>
-    <p class="muted">As marcações ficam salvas neste navegador.</p>
+    <p class="muted">Com a viagem conectada, as marcações aparecem nos dois aparelhos.</p>
     <div id="checklist" class="stack"></div>
     <div class="guide-links"><a href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm">Documentos de viagem</a><a href="https://europa.eu/youreurope/citizens/travel/driving-abroad/driving-licence-and-insurance/index_en.htm">Habilitação e seguro</a><a href="https://www.hak.hr/info/korisne-informacije/zimska-oprema">Equipamento de inverno</a></div>
   </article>
@@ -448,7 +458,7 @@ header span { grid-column: 1; align-self: start; }
 </div>
 <div class="grid" id="costs"></div>
   <div class="card" role="status"><p>Total informado <strong id="total"></strong></p><p>Por pessoa <strong id="per-person"></strong></p></div>
-  <p class="muted">Votos, checklist e valores ficam salvos neste navegador.</p>
+  <p class="muted">Com a viagem conectada, votos, checklist e valores são compartilhados entre os aparelhos.</p>
 </section>
 </main>
 
@@ -481,8 +491,10 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 const state = { votes: saved.votes || {}, costs: saved.costs || {}, checks: saved.checks || {}, decision: saved.decision || '' };
 
+let onTripEdited = () => {};
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  onTripEdited();
 }
 function openSection(id, focus = false) {
   const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -622,6 +634,7 @@ for (const category of categories) {
   input.step = '0.01';
   input.inputMode = 'decimal';
   input.placeholder = 'A preencher';
+  input.dataset.budgetCategory = category;
   if (category in state.costs) input.value = state.costs[category] / 100;
   input.addEventListener('input', () => {
     if (!input.validity.valid) return;
@@ -702,6 +715,7 @@ function updateRoadOptions() {
   }
   const costs = Object.fromEntries(roadInputs.map(input => [input.dataset.roadCost, input.value]));
   try { localStorage.setItem('pula-road-options', JSON.stringify({ start, end, costs })); } catch {}
+  onTripEdited();
   const results = [...get('road-results').querySelectorAll('dd')];
   if (roadInputs.some(input => !input.validity.valid || input.value === '')) {
     for (const result of results) result.textContent = 'Preencha os valores da simulação';
@@ -745,6 +759,180 @@ installButton.addEventListener('click', async () => {
   try { await prompt.prompt(); } catch {}
 });
 window.addEventListener('appinstalled', () => { installHelp.hidden = true; });
+const syncStatus = get('sync-status');
+const syncForm = get('sync-form');
+const syncCodeInput = get('sync-code');
+const privateKey = 'pula-shared-access';
+const pendingKey = 'pula-shared-pending';
+let syncCode = '';
+let pending = {};
+try {
+  syncCode = localStorage.getItem(privateKey) || '';
+  pending = JSON.parse(localStorage.getItem(pendingKey)) || {};
+} catch {}
+let syncRunning = false;
+let syncReady = false;
+let syncTimer;
+let applyingRemote = false;
+
+function sharedSnapshot() {
+  const values = {
+    decision: state.decision,
+    budgetRoute: state.budgetRoute,
+    'road.start': roadStart.value.trim(),
+    'road.end': roadEnd.value.trim(),
+  };
+  people.forEach((_, index) => { values['votes.' + index] = state.votes[index] || ''; });
+  tasks.forEach((_, index) => { values['checks.' + index] = Boolean(state.checks[index]); });
+  categories.forEach(name => { values['costs.' + name] = state.costs[name] ?? null; });
+  for (const input of roadInputs) {
+    const key = 'road.costs.' + input.dataset.roadCost;
+    if (input.validity.valid && (input.value === '' || /^\d{1,7}(?:\.\d{1,6})?$/.test(input.value))) values[key] = input.value;
+  }
+  return values;
+}
+let snapshot = sharedSnapshot();
+onTripEdited = captureChanges;
+
+function persistPending() {
+  try { localStorage.setItem(pendingKey, JSON.stringify(pending)); } catch {}
+}
+function captureChanges() {
+  if (applyingRemote || !syncCode) return;
+  const next = sharedSnapshot();
+  for (const [key, value] of Object.entries(next)) {
+    if (value !== snapshot[key]) pending[key] = value;
+  }
+  snapshot = next;
+  persistPending();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncTrip, 650);
+}
+function applyShared(values) {
+  applyingRemote = true;
+  try {
+    for (const [key, value] of Object.entries(values)) {
+      if (key === 'decision') state.decision = value;
+      else if (key === 'budgetRoute') state.budgetRoute = value;
+      else if (key === 'road.start') roadStart.value = value;
+      else if (key === 'road.end') roadEnd.value = value;
+      else {
+        const [section, index, roadKey] = key.split('.');
+        if (section === 'road') {
+          const input = roadInputs.find(item => item.dataset.roadCost === roadKey);
+          if (input) input.value = value;
+        } else if (['votes', 'checks', 'costs'].includes(section)) {
+          if (value === null || (section === 'votes' && value === '')) delete state[section][index];
+          else state[section][index] = value;
+        }
+      }
+    }
+    decision.value = state.decision;
+    budgetRoute.value = state.budgetRoute;
+    for (const [index, input] of get('checklist').querySelectorAll('input').entries()) {
+      input.checked = Boolean(state.checks[index]);
+    }
+    for (const [index, input] of get('costs').querySelectorAll('input').entries()) {
+      const cost = state.costs[categories[index]];
+      input.value = cost == null ? '' : cost / 100;
+    }
+    save();
+    updateVotes();
+    updateRoadOptions();
+    snapshot = sharedSnapshot();
+  } finally { applyingRemote = false; }
+}
+async function sharedRequest(patch) {
+  const response = await fetch('/api/viagem', {
+    method: patch ? 'PATCH' : 'GET',
+    headers: {
+      Authorization: 'Bearer ' + syncCode,
+      ...(patch ? { 'Content-Type': 'application/json' } : {}),
+    },
+    ...(patch ? { body: JSON.stringify(patch) } : {}),
+    cache: 'no-store',
+  });
+  if (!response.ok) throw new Error(response.status === 401 ? 'access' : 'connection');
+  return response.json();
+}
+async function syncTrip() {
+  if (!syncCode || syncRunning || document.hidden) return;
+  syncRunning = true;
+  let succeeded = false;
+  try {
+    let remote;
+    if (!syncReady) {
+      remote = await sharedRequest();
+      for (const [key, value] of Object.entries(snapshot)) {
+        const meaningful = value !== '' && value !== null && value !== false;
+        if (!(key in remote) && !(key in pending) && meaningful) pending[key] = value;
+      }
+    }
+    const patch = { ...pending };
+    if (Object.keys(patch).length) {
+      persistPending();
+      remote = await sharedRequest(patch);
+      for (const [key, value] of Object.entries(patch)) {
+        if (pending[key] === value) delete pending[key];
+      }
+      persistPending();
+    } else if (!remote) remote = await sharedRequest();
+    const focused = document.activeElement;
+    if (focused && focused.matches('input:not([type="checkbox"])')) {
+      // Preserve unfinished text while the other device sends changes.
+      const values = sharedSnapshot();
+      const protectedKey = focused === roadStart ? 'road.start'
+        : focused === roadEnd ? 'road.end'
+        : focused.dataset.roadCost ? 'road.costs.' + focused.dataset.roadCost
+        : focused.dataset.budgetCategory ? 'costs.' + focused.dataset.budgetCategory : '';
+      if (protectedKey) remote[protectedKey] = values[protectedKey];
+    }
+    applyShared({ ...remote, ...pending });
+    syncReady = true;
+    succeeded = true;
+    syncStatus.textContent = 'Viagem compartilhada · sincronizada.';
+    syncForm.hidden = true;
+    try { localStorage.setItem(privateKey, syncCode); } catch {}
+  } catch (error) {
+    syncStatus.textContent = error.message === 'access'
+      ? 'Código inválido. Abra o link privado ou digite o código novamente.'
+      : 'Sincronização indisponível agora. Alterações ficam neste aparelho até tentar novamente.';
+    if (error.message === 'access') {
+      syncReady = false;
+      syncCode = '';
+      syncForm.hidden = false;
+      try { localStorage.removeItem(privateKey); } catch {}
+    }
+  } finally {
+    syncRunning = false;
+    if (succeeded && Object.keys(pending).length) syncTimer = setTimeout(syncTrip, 650);
+  }
+}
+function connectTrip(code) {
+  if (syncRunning || !/^[A-Za-z0-9_-]{32}$/.test(code)) {
+    if (!syncRunning) syncStatus.textContent = 'Confira o código de acesso.';
+    return;
+  }
+  syncCode = code;
+  syncReady = false;
+  syncStatus.textContent = 'Conectando à viagem compartilhada…';
+  syncTrip();
+}
+syncForm.addEventListener('submit', event => {
+  event.preventDefault();
+  connectTrip(syncCodeInput.value.trim());
+  syncCodeInput.value = '';
+});
+get('sync-now').addEventListener('click', syncTrip);
+window.addEventListener('online', syncTrip);
+document.addEventListener('visibilitychange', syncTrip);
+setInterval(syncTrip, 30_000);
+const invite = /^#viagem=([A-Za-z0-9_-]{32})$/.exec(location.hash);
+if (invite) {
+  history.replaceState(history.state, '', '#inicio');
+  connectTrip(invite[1]);
+} else if (syncCode) syncTrip();
+
 </script>
 </body>
 </html>
