@@ -687,8 +687,14 @@ function updateRoadOptions() {
     link.href = 'https://www.google.com/maps/dir/?' + params;
   }
   for (const link of wazeLinks) {
+    const destination = link.dataset.waze === 'back' ? from : to;
+    const coordinates = destination.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+    const locationParameter = coordinates && Math.abs(Number(coordinates[1])) <= 90
+      && Math.abs(Number(coordinates[2])) <= 180
+      ? { ll: coordinates[1] + ',' + coordinates[2] }
+      : { q: destination };
     const params = new URLSearchParams({
-      q: link.dataset.waze === 'back' ? from : to,
+      ...locationParameter,
       navigate: 'yes',
       utm_source: 'croacia-pula',
     });
