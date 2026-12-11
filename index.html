@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111d25">
+<title>Réveillon em Pula</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111d25;--panel:#1a2933;--line:#364750;--ink:#f7f2e7;--muted:#c0c9cb;--gold:#ffda8b;font-family:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#233d46,var(--bg) 62%);color:var(--ink);line-height:1.55}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}
+header strong{letter-spacing:.08em} header span,.muted,small{color:var(--muted)}
+main{padding-bottom:105px} h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 16px}
+h1{font-size:clamp(3rem,9vw,6.6rem)} h2{font-size:clamp(2rem,6vw,3rem)}
+h3,p{margin:0 0 8px} a{color:var(--gold)} button,input,select{font:inherit}
+button,select,input{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+button{cursor:pointer} button:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.primary,button[aria-pressed="true"],button[aria-current="page"]{background:var(--gold);color:#182128;border-color:var(--gold);font-weight:700}
+.hero{min-height:440px;display:grid;align-items:end;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(0deg,#101920 6%,#101920b8 48%,#10192024),url("https://upload.wikimedia.org/wikipedia/commons/b/b5/Pula_Arena_exterior.jpg") center 48%/cover}
+.hero-content{padding:clamp(24px,6vw,60px)} .hero-content p{margin-bottom:20px}
+.kicker{color:var(--gold);font-size:.82rem;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+.stack{display:grid;gap:12px;margin:16px 0} .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{display:grid;gap:5px} input{max-width:100%;width:100%}
+nav{position:fixed;inset:auto 0 0;padding:10px 8px max(10px,env(safe-area-inset-bottom));background:#111d25f5;border-top:1px solid var(--line)}
+nav .wrap{width:min(640px,100%);display:flex;gap:4px} nav button{flex:1;min-width:0;padding:8px 2px;font-size:clamp(.65rem,2.7vw,.95rem);border-color:transparent}
+summary{cursor:pointer;color:var(--muted)} footer{font-size:.85rem;margin:18px 0}
+</style>
+</head>
+<body>
+<header class="wrap"><strong>PULA · CROÁCIA</strong><span>2026 / 2027</span></header>
+<main class="wrap">
+<section id="inicio">
+  <article class="hero"><div class="hero-content">
+    <p class="kicker">30 de dezembro a 2 de janeiro · duas viajantes</p>
+    <h1 tabindex="-1">Réveillon<br>em Pula</h1>
+    <p>Quatro dias na Ístria, com a virada no centro histórico.</p>
+    <button class="primary" data-open="votar">Escolher a virada →</button>
+  </div></article>
+  <div class="grid">
+    <article class="card"><p class="kicker">31 de dezembro</p><h3>Virada em Pula</h3><p id="home-choice"></p></article>
+    <article class="card"><p class="kicker">Planejamento</p><h3>Antes de sair</h3><div id="checklist" class="stack"></div></article>
+  </div>
+  <footer><details><summary>Crédito da foto</summary><a href="https://commons.wikimedia.org/wiki/File:Pula_Arena_exterior.jpg">Pula Arena exterior · WorldTravleerAndPhotoTaker</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto recortada na capa.</details></footer>
+</section>
+<section id="roteiro" hidden>
+  <h2 tabindex="-1">Roteiro</h2>
+  <div class="stack">
+    <article class="card"><p class="kicker">Qua · 30/12</p><h3>Chegada a Pula</h3><p>Check-in e caminhada pelo centro, passando pelo Fórum e pelo Templo de Augusto.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pula+Arena&amp;destination=Forum,+Pula&amp;travelmode=walking">Ver caminhada no mapa</a></article>
+    <article class="card"><p class="kicker">Qui · 31/12</p><h3>Noite da virada</h3><p>Durante o dia, Gustafi se apresenta na Arena. Para a noite, escolham a programação de vocês.</p><p id="day-choice"></p><a href="https://www.visitpula.hr/event/advent-in-pula-2026/">Programação publicada pelo Visit Pula</a></article>
+    <article class="card"><p class="kicker">Sex · 01/01</p><h3>Primeiro dia do ano</h3><p>Manhã sem pressa. Se o tempo estiver bom, caminhem pelo Lungomare. Confirmem a abertura de cafés e restaurantes no feriado.</p></article>
+    <article class="card"><p class="kicker">Sáb · 02/01</p><h3>Última volta e retorno</h3><p>Check-out e, se houver tempo, passagem pela Arena antes de seguir viagem.</p></article>
+  </div>
+</section>
+<section id="votar" hidden>
+  <h2 tabindex="-1">Escolhas da virada</h2>
+  <p class="muted">Cada uma pode votar em uma opção. Se escolherem opções diferentes, combinem a decisão final.</p>
+  <div class="grid" id="votes"></div>
+  <div class="card"><label for="decision">Decisão final</label><select id="decision"><option value="">Usar o resultado dos votos</option></select><p id="vote-status" role="status"></p></div>
+</section>
+<section id="guia" hidden>
+  <h2 tabindex="-1">Guia de Pula</h2>
+  <div class="grid">
+    <article class="card"><h3>Arena de Pula</h3><p>Anfiteatro romano e ponto da celebração diurna de 31/12. Consulte o calendário antes de programar a visita.</p><a href="https://www.ami-pula.hr/en/visit-the-museum/programs/74/klizaliste-u-areni/">Agenda da Arena</a></article>
+    <article class="card"><h3>Fórum e Templo de Augusto</h3><p>Passeio pelo centro histórico e local da celebração principal da virada.</p><a href="https://www.visitpula.hr/see-do/piazza-foro-forum-square/">Ver local no Visit Pula</a></article>
+    <article class="card"><h3>Kaštel</h3><p>Fortaleza no centro de Pula e local da programação alternativa da virada.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ka%C5%A1tel+Pula">Abrir mapa</a></article>
+    <article class="card"><h3>Lungomare</h3><p>Caminhada ao ar livre à beira-mar.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lungomare+Pula">Abrir mapa</a></article>
+  </div>
+</section>
+<section id="orcamento" hidden>
+  <h2 tabindex="-1">Orçamento</h2>
+  <p class="muted">Preencham o valor total de cada despesa para as duas, em euros.</p>
+  <div class="grid" id="costs"></div>
+  <div class="card" role="status"><p>Total informado <strong id="total"></strong></p><p>Por pessoa <strong id="per-person"></strong></p></div>
+  <p class="muted">Votos, checklist e valores ficam salvos neste navegador.</p>
+</section>
+</main>
+<nav aria-label="Seções do app"><div class="wrap">
+  <button data-tab="inicio" aria-current="page">Início</button>
+  <button data-tab="roteiro">Roteiro</button>
+  <button data-tab="votar">Votar</button>
+  <button data-tab="guia">Guia</button>
+  <button data-tab="orcamento">Orçamento</button>
+</div></nav>
+<script>
+const storageKey = 'pula-reveillon-2027';
+const options = [
+  { id: 'forum', name: 'Fórum', description: 'Bajaga & Instruktori e Night Express na celebração principal.' },
+  { id: 'kastel', name: 'Kaštel', description: 'Programação alternativa com Prti Bee Gee.' },
+  { id: 'jantar', name: 'Jantar a duas', description: 'Uma virada tranquila. Restaurante e reserva a definir.' },
+];
+const categories = ['Hospedagem', 'Transporte', 'Alimentação', 'Passeios', 'Extras'];
+const tasks = ['Confirmar hospedagem', 'Definir transporte', 'Escolher a virada'];
+const people = ['Marilia', 'Minha esposa'];
+const get = id => document.getElementById(id);
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'EUR' });
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const state = { votes: saved.votes || {}, costs: saved.costs || {}, checks: saved.checks || {}, decision: saved.decision || '' };
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+}
+function openSection(id, focus = false) {
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  if (!tabs.some(tab => tab.dataset.tab === id)) id = 'inicio';
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === id;
+    get(tab.dataset.tab).hidden = !active;
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  window.scrollTo(0, 0);
+  if (focus) get(id).querySelector('h2, h1')?.focus({ preventScroll: true });
+}
+for (const button of document.querySelectorAll('[data-tab], [data-open]')) {
+  button.addEventListener('click', () => {
+    const target = button.dataset.tab || button.dataset.open;
+    if (location.hash === '#' + target) openSection(target, true);
+    else location.hash = target;
+  });
+}
+window.addEventListener('hashchange', () => openSection(location.hash.slice(1), true));
+openSection(location.hash.slice(1));
+
+get('votes').innerHTML = people.map((person, index) => `
+  <article class="card"><h3>${person}</h3>
+    ${options.map(option => `<div class="stack"><p>${option.description}</p><button type="button" data-person="${index}" data-option="${option.id}" aria-pressed="false">${option.name}</button></div>`).join('')}
+  </article>`).join('');
+const decision = get('decision');
+for (const option of options) decision.add(new Option(option.name, option.id));
+decision.value = state.decision;
+function updateVotes() {
+  const [first, second] = people.map((_, index) => state.votes[index]);
+  const choice = options.find(option => option.id === (state.decision || (first === second ? first : '')));
+  const result = choice ? `Escolhido: ${choice.name}. ${choice.description}`
+    : first && second ? 'Empate. Escolham juntas na decisão final.'
+    : 'Aguardando os votos das duas.';
+  get('vote-status').textContent = result;
+  get('day-choice').textContent = result;
+  get('home-choice').textContent = choice ? result : 'Fórum, Kaštel ou jantar a duas?';
+  for (const button of document.querySelectorAll('[data-person]')) {
+    button.setAttribute('aria-pressed', String(state.votes[button.dataset.person] === button.dataset.option));
+  }
+}
+get('votes').addEventListener('click', event => {
+  const button = event.target.closest('[data-person]');
+  if (!button) return;
+  const { person, option } = button.dataset;
+  if (state.votes[person] === option) delete state.votes[person];
+  else state.votes[person] = option;
+  save();
+  updateVotes();
+});
+decision.addEventListener('change', () => {
+  state.decision = decision.value;
+  save();
+  updateVotes();
+});
+updateVotes();
+for (const [index, task] of tasks.entries()) {
+  const label = document.createElement('label');
+  label.className = 'row';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.style.width = 'auto';
+  input.checked = Boolean(state.checks[index]);
+  input.addEventListener('change', () => {
+    state.checks[index] = input.checked;
+    save();
+  });
+  label.append(input, task);
+  get('checklist').append(label);
+}
+function updateBudget() {
+  const cents = categories.reduce((sum, name) => sum + (state.costs[name] || 0), 0);
+  get('total').textContent = money.format(cents / 100);
+  get('per-person').textContent = money.format(cents / 200);
+}
+for (const category of categories) {
+  const label = document.createElement('label');
+  label.className = 'card';
+  label.textContent = category;
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.min = '0';
+  input.max = '999999';
+  input.step = '0.01';
+  input.inputMode = 'decimal';
+  input.placeholder = 'A preencher';
+  if (category in state.costs) input.value = state.costs[category] / 100;
+  input.addEventListener('input', () => {
+    if (!input.validity.valid) return;
+    if (input.value === '') delete state.costs[category];
+    else state.costs[category] = Math.round(input.valueAsNumber * 100);
+    save();
+    updateBudget();
+  });
+  input.addEventListener('blur', () => {
+    if (!input.validity.valid) input.value = category in state.costs ? state.costs[category] / 100 : '';
+  });
+  label.append(input);
+  get('costs').append(label);
+}
+updateBudget();
+</script>
+</body>
+</html>
